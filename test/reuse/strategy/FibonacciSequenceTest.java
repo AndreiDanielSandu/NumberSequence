@@ -8,9 +8,14 @@ import static org.hamcrest.core.Is.is;
 import static org.junit.Assert.fail;
 import static reuse.matchers.IterableBeginsWith.beginsWith;
 
-public class FibonacciSequenceTest {
+public class FibonacciSequenceTest extends BaseSequenceTest {
 
-  final FibonacciSequence sequence = new FibonacciSequence();
+  private final Sequence sequence = new Sequence(new FibonacciStrategy());
+
+  @Override
+  protected Sequence getSequence() {
+    return sequence;
+  }
 
   @Test
   public void definesFirstTwoTermsToBeOne() {
@@ -25,17 +30,6 @@ public class FibonacciSequenceTest {
     assertThat(sequence.term(2), is(2));
     assertThat(sequence.term(3), is(3));
     assertThat(sequence.term(4), is(5));
-  }
-
-  @Test
-  public void isUndefinedForNegativeIndices() {
-
-    try {
-      sequence.term(-1);
-      fail("should have thrown exception");
-    } catch (IllegalArgumentException e) {
-      assertThat(e.getMessage(), containsString("Not defined for indices < 0"));
-    }
   }
 
   @Test

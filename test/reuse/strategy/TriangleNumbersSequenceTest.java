@@ -8,9 +8,14 @@ import static org.hamcrest.core.Is.is;
 import static org.junit.Assert.fail;
 import static reuse.matchers.IterableBeginsWith.beginsWith;
 
-public class TriangleNumbersSequenceTest {
+public class TriangleNumbersSequenceTest extends BaseSequenceTest {
 
-  final TriangleNumbersSequence sequence = new TriangleNumbersSequence();
+  private final Sequence sequence = new Sequence(new TriangleStrategy());
+
+  @Override
+  protected Sequence getSequence() {
+    return sequence;
+  }
 
   @Test
   public void definesFirstTwoTermsToBeOne() {
@@ -20,22 +25,11 @@ public class TriangleNumbersSequenceTest {
   }
 
   @Test
-  public void definesSubsequentTermsToBeTheSumOfThePreviousTwo() {
+  public void definesSubsequentTermsBasedOnTriangleFormula() {
 
     assertThat(sequence.term(2), is(6));
     assertThat(sequence.term(3), is(10));
     assertThat(sequence.term(4), is(15));
-  }
-
-  @Test
-  public void isUndefinedForNegativeIndices() {
-
-    try {
-      sequence.term(-1);
-      fail("should have thrown exception");
-    } catch (IllegalArgumentException e) {
-      assertThat(e.getMessage(), containsString("Not defined for indices < 0"));
-    }
   }
 
   @Test
